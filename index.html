@@ -1232,4 +1232,25 @@ function addToCalendar(e) {
   dim.addEventListener('click',function(e){if(e.target===dim)close();});
 })();
 </script>
+<script>
+// 영상 자동재생이 막힌 휴대폰 대비: 화면에 보일 때, 화면을 터치할 때 다시 재생
+(function(){
+  var v=document.querySelector('.hand-video');
+  if(!v)return;
+  v.muted=true;v.defaultMuted=true;
+  function go(){
+    if(!v.paused)return;
+    var p=v.play();
+    if(p&&p.catch)p.catch(function(){});
+  }
+  ['loadeddata','canplay'].forEach(function(e){v.addEventListener(e,go);});
+  ['touchend','click'].forEach(function(e){document.addEventListener(e,go,{passive:true});});
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)go();});
+  window.addEventListener('pageshow',go);
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting)go();});},{threshold:[0,.25,.5]}).observe(v);
+  }
+  go();
+})();
+</script>
 </body></html>
