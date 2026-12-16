@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;500;600&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=Pinyon+Script&family=Qwitcher+Grypen:wght@400;700&family=Playfair+Display:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=Pinyon+Script&family=Qwitcher+Grypen:wght@400;700&family=Playfair+Display:ital,wght@1,400;1,500&family=Chivo+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 /* 버튼 모서리 통일: 둥글게 X */
 button,.contact-btn,.map-link,.cal-btn,.copy-btn,.acct-toggle,.replay-btn,.sc-arrow{border-radius:0!important;-webkit-appearance:none;appearance:none}
@@ -547,8 +547,6 @@ html,body{
 .env-card-text span{display:block;font-size:calc(var(--fw)*.105);margin-top:.08em;white-space:nowrap}
 
 .hand-quote{margin-top:28px!important;font-family:'NanumJinsuk','Noto Serif KR',cursive!important;font-size:23.5px!important}
-.hand-stage{position:relative;width:100vw;max-width:100vw;margin:0 calc(50% - 50vw);aspect-ratio:9/16;overflow:hidden;background:#d9d6cc}
-.hand-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .hand-art{position:absolute;left:50%;top:50%;width:88%;height:auto;transform:translate(-50%,-50%);display:block;filter:drop-shadow(0 8px 16px rgba(0,0,0,.35))}
 
 /* ══ v3: spacing rhythm taken from the reference invitation (430px column, 32px sides, 64/48 rhythm) ══ */
@@ -640,7 +638,6 @@ button.bgm-btn,button.replay-btn{background:#811910!important;color:#f6f2e2!impo
 
 
 /* ══ 글자 크기 (12/7 최종 기준) ══ */
-.hand-stage p,.hand-stage p span{font-size:26px!important}
 .sec-heading{font-size:22px!important}
 .sec-sub{font-size:16px!important}
 .header-names{font-size:19px!important}
@@ -700,6 +697,18 @@ button.bgm-btn,button.replay-btn{background:#811910!important;color:#f6f2e2!impo
 .gate-title{font-size:min(56px,14.5vw)!important;white-space:nowrap;bottom:calc(50% + var(--bw)*0.4 + 28px)!important}
 .env-card-text span{font-size:calc(var(--fw)*.084)!important}
 </style>
+<style>
+/* ══ 초대글: 동영상 대신 편지 카드 (MESSAGE) ══ */
+.msg-card{position:relative;background:#fffdf8;border:1px solid rgba(129,25,16,.16);padding:28px 24px 30px;margin:0 0 40px;text-align:left}
+.msg-label{margin:0;font-family:'Chivo Mono','Courier New',monospace;font-weight:500;font-size:12px;letter-spacing:.1em;color:#811910}
+.msg-rule{display:block;height:1px;margin:20px 0;background-image:repeating-linear-gradient(to right,rgba(61,44,38,.5) 0 1px,transparent 1px 3px)}
+.msg-letter{display:flex;flex-direction:column;gap:20px;font-family:'NanumJinsuk','Noto Serif KR',cursive;font-size:20px;line-height:1.6;color:#3d2c26;word-break:keep-all}
+.msg-letter p{margin:0}
+.msg-sign{padding-right:118px}
+.msg-polaroid{position:absolute;right:16px;bottom:-34px;width:104px;height:126px;box-sizing:border-box;background:#fff;border:1px solid #eceae5;box-shadow:0 3px 8px rgba(0,0,0,.14);transform:rotate(6deg);transform-origin:top left}
+.msg-polaroid img{position:absolute;left:7px;top:7px;width:88px;height:88px;object-fit:cover;object-position:50% 20%;display:block;background:#ece5d3}
+.msg-polaroid p{position:absolute;left:0;right:0;top:103px;margin:0;text-align:center;font-family:'Chivo Mono','Courier New',monospace;font-size:8px;letter-spacing:.1em;color:#7a7975;white-space:nowrap}
+</style>
 </head>
 <body>
 
@@ -722,21 +731,19 @@ button.bgm-btn,button.replay-btn{background:#811910!important;color:#f6f2e2!impo
   <div class="inv-text-block">
     <div class="sec-heading">초대합니다</div>
     <div class="sec-sub">Invitation</div>
-    <div class="hand-stage">
-      <video class="hand-video" src="wedding_v2.mp4" autoplay muted loop playsinline preload="auto"></video>
-      <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 24px;text-align:center;background:rgba(20,14,10,0.42);">
-        <p style="font-family:'NanumJinsuk','Noto Serif KR',cursive;font-size:21px;color:#f6f2e2;line-height:1.9;text-shadow:0 1px 3px rgba(0,0,0,.65),0 0 14px rgba(0,0,0,.55);margin:0;">
-          <span style="display:inline-block;transform:rotate(-0.5deg);">행복에 대해 이야기하는 것보다</span><br>
-          <span style="display:inline-block;transform:rotate(0.3deg);">행복한 하루를 함께 보내는 일이</span><br>
-          <span style="display:inline-block;transform:rotate(-0.4deg);">더 좋아졌습니다.</span><br><br>
-          <span style="display:inline-block;transform:rotate(0.3deg);">특별할 것 없는 날에도 함께 웃으며</span><br>
-          <span style="display:inline-block;transform:rotate(-0.3deg);">그렇게 평범하고 좋은 날들을</span><br>
-          <span style="display:inline-block;transform:rotate(0.2deg);">오래도록 쌓아가려고 합니다.</span><br><br>
-          <span style="display:inline-block;transform:rotate(-0.4deg);">받은 사랑에 감사하며</span><br>
-          <span style="display:inline-block;transform:rotate(0.3deg);">사랑을 나누는 가정을 이루고자 합니다.</span><br>
-          <span style="display:inline-block;transform:rotate(-0.2deg);">저희의 새로운 시작을 축복해 주세요.</span><br><br>
-          <span style="display:inline-block;transform:rotate(-0.3deg);">윤예빈 &amp; 김설아 드림</span>
-        </p>
+    <div class="msg-card">
+      <p class="msg-label">MESSAGE</p>
+      <span class="msg-rule" aria-hidden="true"></span>
+      <div class="msg-letter">
+        <p class="msg-dear">Dear. 소중한 분들께</p>
+        <p>행복에 대해 이야기하는 것보다<br>행복한 하루를 함께 보내는 일이<br>더 좋아졌습니다.</p>
+        <p>특별할 것 없는 날에도 함께 웃으며<br>그렇게 평범하고 좋은 날들을<br>오래도록 쌓아가려고 합니다.</p>
+        <p>받은 사랑에 감사하며<br>사랑을 나누는 가정을 이루고자 합니다.<br>저희의 새로운 시작을 축복해 주세요.</p>
+        <p class="msg-sign">마음을 담아,<br>-윤예빈 &amp; 김설아 드림-</p>
+      </div>
+      <div class="msg-polaroid" aria-hidden="true">
+        <img class="msg-photo" alt="">
+        <p>2027. 01. 30</p>
       </div>
     </div>
   </div>
@@ -1246,24 +1253,11 @@ function addToCalendar(e) {
 })();
 </script>
 <script>
-// 영상 자동재생이 막힌 휴대폰 대비: 화면에 보일 때, 화면을 터치할 때 다시 재생
+// 편지 카드 폴라로이드: 갤러리 2번 사진을 그대로 씀
 (function(){
-  var v=document.querySelector('.hand-video');
-  if(!v)return;
-  v.muted=true;v.defaultMuted=true;
-  function go(){
-    if(!v.paused)return;
-    var p=v.play();
-    if(p&&p.catch)p.catch(function(){});
-  }
-  ['loadeddata','canplay'].forEach(function(e){v.addEventListener(e,go);});
-  ['touchend','click'].forEach(function(e){document.addEventListener(e,go,{passive:true});});
-  document.addEventListener('visibilitychange',function(){if(!document.hidden)go();});
-  window.addEventListener('pageshow',go);
-  if('IntersectionObserver' in window){
-    new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting)go();});},{threshold:[0,.25,.5]}).observe(v);
-  }
-  go();
+  var src=document.querySelector('#scSlide1 .sc-slide-fg');
+  var dst=document.querySelector('.msg-photo');
+  if(src&&dst)dst.src=src.getAttribute('src');
 })();
 </script>
 </body></html>
