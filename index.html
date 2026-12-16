@@ -751,6 +751,24 @@ button,input,textarea,select{font-family:inherit}
 .dear-ct-list.open{display:flex}
 .dear-ct-list a{color:#6e5a50;font:400 15px 'Noto Serif KR',serif;text-decoration:underline;text-underline-offset:4px}
 </style>
+<style>
+/* ══ 12/17 ══ */
+/* 봉투 열릴 때 이름 깜빡임 방지: 봉투 뒤로 돌아 보이지 않던 3D 덮개가 카드 이름과 같은 깊이에서 겹치며 깜빡임 → 덮개를 빼고 평면으로만 쌓음 */
+.flap{display:none!important}
+.env-wrap{perspective:none!important;transform-style:flat!important}
+.env-closed,.env-open,.flap-cast{transform:none!important;backface-visibility:visible!important}
+.stage{backface-visibility:visible!important}
+.env-card-text{z-index:5!important;will-change:opacity}
+/* Save the Date = Dear you, (같은 크기라야 획 굵기도 같음) */
+.dear-heading,.wday-std-title{font-size:min(60px,15.4vw)!important;font-weight:400!important;white-space:nowrap}
+/* 예식장 이름(18)이 메인, 일시·주소는 보조 */
+.wday-venue{margin-bottom:10px!important}
+.wday-time,.wday-addr,.map-addr div+div{font-size:14px!important;font-weight:400!important;line-height:1.8!important;letter-spacing:.02em!important;color:#6e5a50!important;margin-bottom:0!important}
+/* 교통: 제목 17 > 안내 15 > 부연 14 */
+.transport-label{font-size:17px!important;font-weight:600!important;color:#3d2c26!important}
+.transport-text{font-size:15px!important}
+.transport-text .transport-note{font-size:14px!important;letter-spacing:-.02em}
+</style>
 </head>
 <body>
 
