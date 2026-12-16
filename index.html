@@ -612,9 +612,9 @@ html,body{
 
 <style>
 /* ══ 테마: 크림 배경 + 포인트 #811910 ══ */
-html,body,.main,.showcase-heading,.way-map-wrap{background:#f6f2e2!important}
-.showcase,.sc-hero,.sc-strip{background:#ece5d3!important}
-.sc-item{background:#ddd3bc!important}
+html,body,.main,.showcase-heading,.way-map-wrap{background:#fbf8f1!important}
+.showcase,.sc-hero,.sc-strip{background:#f2ede3!important}
+.sc-item{background:#e4ddcf!important}
 .sc-item.sel{outline-color:#811910!important}
 .sc-item .plus{color:#9a877a!important}
 .we-do,.sec-heading,.wday-big-date,.footer-msg,.footer-names{color:#811910!important}
@@ -630,7 +630,7 @@ html,body,.main,.showcase-heading,.way-map-wrap{background:#f6f2e2!important}
 .contact-btn,.map-link,.cal-btn,.copy-btn,.ct-act{background:#811910!important;color:#f6f2e2!important}
 .contact-btn:hover,.cal-btn:hover,.copy-btn:hover{background:#6b140d!important}
 button.bgm-btn,button.replay-btn{background:#811910!important;color:#f6f2e2!important}
-.ct-sheet{background:#f6f2e2!important}
+.ct-sheet{background:#fbf8f1!important}
 .ct-who{color:#3d2c26!important}
 .ct-close{border-color:rgba(129,25,16,.22)!important;color:#6e5a50!important}
 .copy-toast{background:#3d2c26!important;color:#f6f2e2!important}
@@ -710,6 +710,10 @@ button,input,textarea,select{font-family:inherit}
 .footer-msg,.footer-names{font-family:'Thesignature','Pinyon Script',cursive!important}
 .footer-msg{font-size:min(50px,13vw)!important;line-height:1.3!important;margin-bottom:8px!important;white-space:nowrap}
 .footer-names{font-size:40px!important;line-height:1.3!important}
+/* 예식 날짜: JANUARY 크게 위, 30 · 2027 아래 */
+.wday-hd-month{font:700 56px/1 'Noto Serif KR',serif;color:#811910;letter-spacing:.03em;text-transform:uppercase;margin-bottom:12px}
+.wday-hd-row{display:flex;align-items:baseline;gap:12px;margin-bottom:4px}
+.wday-hd-day{font:500 40px/1 'Noto Serif KR',serif;color:#3d2c26}
 /* ══ 초대글: Dear you, ══ */
 .dear-block{width:100%;max-width:430px;padding:8px 32px 64px;text-align:center;color:#3d2c26;box-sizing:border-box}
 @media (min-width:768px){.dear-block{max-width:480px}}
@@ -779,9 +783,9 @@ button,input,textarea,select{font-family:inherit}
     <div class="sec-sub" style="margin-bottom:24px">Wedding Day</div>
 
     <!-- Big date header -->
-    <div class="wday-big-date">30</div>
-    <div style="display:flex;align-items:baseline;gap:12px;margin-bottom:4px;">
-      <span class="wday-month">January</span>
+    <div class="wday-hd-month">January</div>
+    <div class="wday-hd-row">
+      <span class="wday-hd-day">30</span>
       <span class="wday-year">2027</span>
       <span class="wday-dow-row" style="margin-left:auto;margin-top:0">Sat</span>
     </div>
