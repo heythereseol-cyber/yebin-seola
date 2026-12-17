@@ -1165,7 +1165,26 @@ function replay() {
 }
 
 // 봉투 그림을 모두 펼쳐(디코딩) 놓은 뒤 시작: 재생 도중 그림이 늦게 나타나 번쩍이는 것 방지
+// 카톡 카드의 '위치 보기'(?to=map)로 들어오면 봉투 장면을 건너뛰고 오시는 길로 바로 이동
+function goMap(){
+  if(!/[?&]to=map(&|$)/.test(location.search)) return false;
+  clearTimers();
+  gate.style.transition='none'; gate.style.display='none'; gate.style.pointerEvents='none';
+  main.style.transition='none'; main.style.opacity='1'; main.style.pointerEvents='auto';
+  replayBtn.classList.add('visible');
+  var m=document.querySelector('.map-block');
+  function jump(){ m.style.scrollMarginTop='28px'; m.scrollIntoView({block:'start'}); }
+  jump();
+  // 글꼴·그림이 늦게 자리 잡으며 위치가 밀리는 경우 한 번 더 맞춤(직접 스크롤하면 중단)
+  var moved=false;
+  ['touchstart','wheel'].forEach(function(e){ window.addEventListener(e,function(){ moved=true; },{passive:true,once:true}); });
+  function again(){ if(!moved) jump(); }
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(again);
+  window.addEventListener('load',again); setTimeout(again,600);
+  return true;
+}
 (function(){
+  if(goMap()) return;
   var started=false;
   function start(){ if(started) return; started=true; play(); }
   var ready=[].map.call(gate.querySelectorAll('img'),function(i){ return i.decode ? i.decode().catch(function(){}) : null; });
@@ -1336,7 +1355,10 @@ function shareKakao(){
         imageHeight:630,
         link:{mobileWebUrl:url,webUrl:url}
       },
-      buttons:[{title:'청첩장 보기',link:{mobileWebUrl:url,webUrl:url}}]
+      buttons:[
+        {title:'청첩장 보기',link:{mobileWebUrl:url,webUrl:url}},
+        {title:'위치 보기',link:{mobileWebUrl:url+'?to=map',webUrl:url+'?to=map'}}
+      ]
     });
   }catch(e){
     // 카카오 스크립트를 불러오지 못한 경우: 링크 복사로 대신함
