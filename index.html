@@ -1024,7 +1024,7 @@ button,input,textarea,select{font-family:inherit}
     <div class="line-deco" style="margin-bottom:28px"></div>
     <div class="footer-msg">We're getting married!</div>
     <div class="footer-names">Yebin &amp; Seolah</div>
-    <button class="share-btn" type="button" onclick="copyInviteLink()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>청첩장 링크 복사하기</button>
+    <button class="share-btn" type="button" onclick="shareKakao()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c-5.2 0-9.4 3.3-9.4 7.4 0 2.6 1.7 4.9 4.3 6.2l-.9 3.4 4-2.6c.6.1 1.3.2 2 .2 5.2 0 9.4-3.3 9.4-7.4S17.200 3.500 12 3.500z"/></svg>카카오톡으로 공유하기</button>
   </div>
 
 </div>
@@ -1317,6 +1317,31 @@ function copyInviteLink(){
   function done(){t.textContent="청첩장 링크가 복사되었습니다";t.style.opacity="1";setTimeout(function(){t.style.opacity="0";setTimeout(function(){t.textContent="계좌번호 복사됨";},400);},2000);}
   function legacy(){var el=document.createElement("textarea");el.value=url;el.setAttribute("readonly","");el.style.position="fixed";el.style.opacity="0";document.body.appendChild(el);el.select();try{document.execCommand("copy");done();}catch(e){}document.body.removeChild(el);}
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(done,legacy);}else{legacy();}
+}
+</script>
+<script src="https://t1.kakaocdn.net/kakao_js_sdk/2.8.5/kakao.min.js" integrity="sha384-v6JKY3z4FUkWq21oZDHZe74YvuPk/WUrVLrDHTBojHXClOSa3iXy7sCXPY1jkFbj" crossorigin="anonymous" async></script>
+<script>
+// 카카오톡 공유 카드. 키는 공개용 JavaScript 키(카카오 개발자 사이트에서 이 도메인만 허용)
+function shareKakao(){
+  var url='https://heythereseol-cyber.github.io/yebin-seola/';
+  try{
+    if(!Kakao.isInitialized()) Kakao.init('6e8e146814e54607d148bd4b3e0ba3dc');
+    Kakao.Share.sendDefault({
+      objectType:'feed',
+      content:{
+        title:'예빈 ♡ 설아 결혼합니다.',
+        description:'2027. 01. 30(토) 오전 11:00\n더채플앳 청담 3층 커티지홀',
+        imageUrl:url+'preview.jpg',
+        imageWidth:1200,
+        imageHeight:630,
+        link:{mobileWebUrl:url,webUrl:url}
+      },
+      buttons:[{title:'청첩장 보기',link:{mobileWebUrl:url,webUrl:url}}]
+    });
+  }catch(e){
+    // 카카오 스크립트를 불러오지 못한 경우: 링크 복사로 대신함
+    copyInviteLink();
+  }
 }
 </script>
 </body></html>
